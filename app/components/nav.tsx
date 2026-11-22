@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,6 +8,7 @@ const navItems = [
   { href: "/projects", name: "projects" },
   { href: "/experience", name: "experience" },
   { href: "/blog", name: "writing" },
+  { href: "/myworkflow", name: "workflow" },
 ];
 
 export function Navbar() {
@@ -32,3 +33,4 @@ export function Navbar() {
     </nav>
   );
 }
+

@@ -1,15 +1,10 @@
 ﻿import {
-  IconPencil,
   IconVideo,
-  IconRocket,
   IconSearch,
   IconWorldSearch,
-  IconCar,
-  IconChessKnight,
   IconChartLine,
-  IconBrandLinkedin,
 } from "@tabler/icons-react";
-import { NotebookTextIcon, TerminalIcon, ScanEyeIcon } from "lucide-react";
+import { TerminalIcon, ScanEyeIcon } from "lucide-react";
 
 export interface Project {
   img: string;
@@ -91,41 +86,34 @@ export const projects: Project[] = [
     },
   },
   {
-    img: "/images/drawble.png",
-    icon: IconPencil,
-    git: "https://github.com/tanav29/drawble",
-    video: "ANSXcxYZffs",
-    name: "Drawble",
-    web: "https://drawble-web.vercel.app/",
-    brief:
-      "Multiplayer drawing with synced YouTube Music.",
-    tech: ["Socket.IO", "Vite", "Zustand", "TanStack", "Hono"],
+    img: "/images/opendevin.svg",
+    icon: TerminalIcon,
+    git: "https://github.com/tanav29/gitdesk",
+    name: "Gitdesk",
+    brief: "A desktop Git workspace for changes, history, branches, and GitHub.",
+    tech: ["Rust", "Git", "GitHub"],
   },
   {
-    img: "/images/logbip.png",
-    icon: NotebookTextIcon,
-    git: "https://github.com/tanav29/logbip",
-    name: "Log Build in Public",
-    web: "https://logbip.vercel.app/",
-    brief:
-      "A place for builders to share progress.",
-    tech: ["Prisma", "Better Auth", "Hono"],
+    img: "/images/opendevin.svg",
+    icon: TerminalIcon,
+    git: "https://github.com/tanav29/rhino",
+    web: "https://rhino-term.vercel.app",
+    name: "Rhino",
+    brief: "A desktop terminal with split panes, workspaces, and shared sessions.",
+    tech: ["Bun", "Electrobun", "xterm.js"],
   },
   {
-    img: "/images/ship.png",
-    icon: IconRocket,
-    git: "https://github.com/tanav29/ship",
-    name: "Ship",
-    web: "https://ship.tanav.me",
-    brief:
-      "Publish AI-generated sites in two clicks.",
-    tech: ["NextJs", "Blob", "Redis"],
+    img: "/images/opendevin.svg",
+    icon: TerminalIcon,
+    git: "https://github.com/tanav29/draw-cli",
+    name: "draw-cli",
+    brief: "An agent-friendly CLI for editable Excalidraw drawings and image previews.",
+    tech: ["TypeScript", "Excalidraw", "SVG"],
   },
   {
     img: "/images/scoutly.png",
     icon: IconSearch,
-    info: "https://x.com/tanavtwt/status/1994856020099920261?s=20",
-    git: "https://github.com/tanav29/scoutly/",
+    git: "https://github.com/tanav29/scoutly",
     name: "scoutly",
     brief: "AI search with document parsing and web scraping.",
     tech: ["Python", "Langchain", "Vector DB", "Embeddings"],
@@ -133,36 +121,9 @@ export const projects: Project[] = [
   {
     img: "/images/crawler.png",
     icon: IconWorldSearch,
-    git: "https://github.com/tanav29/crawler/",
-    info: "https://x.com/tanavtwt/status/2001326270731444275?s=20",
+    git: "https://github.com/tanav29/crawler",
     name: "crawler",
-    brief:
-      "A tiny search engine for any domain.",
-    tech: ["BunJS", "React"],
-  },
-  {
-    img: "/images/uber.png",
-    icon: IconCar,
-    git: "https://github.com/tanav29/uber",
-    name: "Ober",
-    brief:
-      "An Uber-style ride-booking app.",
-    tech: ["ElysiaJS", "NextJS", "Socketio", "Redis"],
-  },
-  {
-    img: "/images/chess-app.png",
-    icon: IconChessKnight,
-    git: "https://github.com/tanav29/chess",
-    name: "chess",
-    brief: "Multiplayer chess over WebSockets.",
-    tech: ["WebSocket", "NextJs", "ChessJs", "Turborepo"],
-  },
-  {
-    img: "/images/linkmash.png",
-    icon: IconBrandLinkedin,
-    web: "https://linkmash.netlify.app/",
-    name: "linkmash",
-    brief: "Compare LinkedIn profiles.",
-    tech: ["React", "Convex"],
+    brief: "A web crawler and search engine for any domain.",
+    tech: ["Bun", "TypeScript", "React"],
   },
 ];
