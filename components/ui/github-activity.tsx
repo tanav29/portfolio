@@ -158,32 +158,33 @@ async function fetchRepos(login: string): Promise<{
   };
 }
 
-function useGitHubUser(login?: string) {
-  const [data, setData] = React.useState<{
-    contributions: Contribution[];
-    repos: RepoContribution[];
-    sampled: boolean;
-  }>();
+const calendarCache = new Map<string, { expires: number; promise: Promise<Contribution[] | null> }>();
+const CALENDAR_CACHE_MS = 60 * 60 * 1000;
+
+function useGitHubUser(login: string | undefined, visible: boolean) {
+  const [result, setResult] = React.useState<{ login: string; contributions: Contribution[] | null }>();
 
   React.useEffect(() => {
-    if (!login) return;
+    if (!login || !visible) return;
+    const key = login.toLowerCase();
+    let entry = calendarCache.get(key);
+    if (!entry || entry.expires <= Date.now()) {
+      const promise = fetchCalendar(login).catch(() => null);
+      entry = { expires: Date.now() + CALENDAR_CACHE_MS, promise };
+      calendarCache.set(key, entry);
+      const current = entry;
+      void promise.then((days) => {
+        if (!days && calendarCache.get(key) === current) calendarCache.delete(key);
+      });
+    }
     let active = true;
+    void entry.promise.then((contributions) => {
+      if (active) setResult({ login: key, contributions });
+    });
+    return () => { active = false; };
+  }, [login, visible]);
 
-    Promise.all([
-      fetchCalendar(login).catch(() => null),
-      fetchRepos(login).catch(() => ({ repos: [], sampled: false })),
-    ])
-      .then(([contributions, result]) => {
-        if (active) setData({ contributions: contributions ?? [], ...result });
-      })
-      .catch(() => {});
-
-    return () => {
-      active = false;
-    };
-  }, [login]);
-
-  return data;
+  return result?.login === login?.toLowerCase() ? result : undefined;
 }
 
 function emptyDays(weeks: number): Contribution[] {
@@ -521,8 +522,25 @@ const GitHubActivity = ({
     onOpenChange?.(!open);
   };
 
-  const needsFetch = !contributionsProp.length || !reposProp.length;
-  const fetched = useGitHubUser(needsFetch ? username : undefined);
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = React.useState(false);
+  React.useEffect(() => {
+    const element = containerRef.current;
+    if (!element || visible) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [visible]);
+  const fetched = useGitHubUser(!contributionsProp.length ? username : undefined, visible);
   const placeholder = React.useMemo(
     () => (username ? emptyDays(weeksFor(months)) : []),
     [username, months],
@@ -530,8 +548,8 @@ const GitHubActivity = ({
 
   const contributions = contributionsProp.length
     ? contributionsProp
-    : (fetched?.contributions.length ? fetched.contributions : placeholder);
-  const repos = reposProp.length ? reposProp : (fetched?.repos ?? []);
+    : (fetched?.contributions?.length ? fetched.contributions : placeholder);
+  const repos = reposProp;
 
   const scale = React.useMemo(() => toScale(accent), [accent]);
   const transition = reduceMotion ? { duration: 0 } : SPRING;
@@ -552,7 +570,11 @@ const GitHubActivity = ({
 
   const parsedYear = Number(contributions.at(-1)?.date.slice(0, 4));
   const displayYear = year ?? (Number.isFinite(parsedYear) ? parsedYear : null);
-  const heading = `${total} contributions${displayYear ? ` in ${displayYear}` : ""}`;
+  const heading = !contributionsProp.length && username && !fetched
+    ? "Loading contributions?"
+    : fetched && !fetched.contributions
+      ? "Contributions temporarily unavailable"
+      : `${total} contributions${displayYear ? ` in ${displayYear}` : ""}`;
 
   const gap = gapFor(cellSize);
   const columns = Math.min(
@@ -566,6 +588,7 @@ const GitHubActivity = ({
 
   return (
     <div
+      ref={containerRef}
       data-slot="github-activity"
       className={cn(
         "relative max-w-full overflow-hidden bg-background p-0",
