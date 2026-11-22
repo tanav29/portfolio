@@ -26,10 +26,6 @@ export function Navbar() {
           );
         })}
       </div>
-      <div aria-label="Viewing mode" className="flex items-center rounded-lg border border-border p-1 text-xs">
-        <span aria-current="page" className="rounded-md bg-muted px-2 py-1 text-foreground">human</span>
-        <a href="/llm.txt" className="section-link rounded-md px-2 py-1">agent</a>
-      </div>
     </nav>
   );
 }

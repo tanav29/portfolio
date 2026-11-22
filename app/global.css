@@ -238,11 +238,11 @@ html {
   }
 
   .compact-list {
-    @apply divide-y divide-border;
+    @apply flex flex-col gap-5;
   }
 
   .compact-row {
-    @apply py-3 first:pt-0 last:pb-0;
+    @apply min-w-0;
   }
 
   .portfolio-section {
