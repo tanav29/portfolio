@@ -17,17 +17,17 @@ export default function WorkflowPage() {
         <p className="mt-2 text-sm leading-6 text-muted-foreground">A small collection of the tools, skills, and ideas behind how I work.</p>
       </div>
 
-      <section>
+      <section className="border-t border-border pt-4">
         <h2 className="section-heading">Software</h2>
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm leading-6">
           {software.map((name) => <li key={name}>{name}</li>)}
         </ul>
       </section>
 
-      <section>
+      <section className="border-t border-border pt-4">
         <div className="section-header gap-3">
           <h2 className="section-heading">Agent skills</h2>
-          <a className="section-link text-xs" href="https://github.com/tanav29/skills">View repository ?</a>
+          <a className="section-link text-xs" href="https://github.com/tanav29/skills">View repository</a>
         </div>
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm leading-6">
           {skills.map((skill) => (
@@ -36,7 +36,7 @@ export default function WorkflowPage() {
         </ul>
       </section>
 
-      <section>
+      <section className="border-t border-border pt-4">
         <h2 className="section-heading">What I work with</h2>
         <dl className="mt-3 space-y-3 text-sm leading-6">
           {skillGroups.map((group) => (

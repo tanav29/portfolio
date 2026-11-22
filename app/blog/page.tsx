@@ -24,12 +24,12 @@ export default async function Page() {
       <h1 className="page-title">
         Writing
       </h1>
-      <div className="content-list">
+      <div className="compact-list">
         {posts.map((post) => (
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="group flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4"
+            className="compact-row group flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4"
           >
             <span className="shrink-0 text-xs text-muted-foreground tabular-nums sm:w-24">
               {formatDate(post.date)}

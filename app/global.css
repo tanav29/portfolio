@@ -237,6 +237,14 @@ html {
     @apply flex flex-col gap-4;
   }
 
+  .compact-list {
+    @apply divide-y divide-border;
+  }
+
+  .compact-row {
+    @apply py-3 first:pt-0 last:pb-0;
+  }
+
   .portfolio-section {
     @apply border-t border-border py-6;
   }
