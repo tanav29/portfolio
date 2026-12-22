@@ -9,6 +9,7 @@ import GitHubActivity from "@/components/ui/github-activity";
 import MergedPullRequests from "./components/merged-pull-requests";
 import ViewerNumber from "./components/viewer";
 import styles from "./page.module.css";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 // GitHub stats are fetched by server components; render this page per request
 // so a static build cannot freeze the merged PR count at build time.
@@ -47,7 +48,7 @@ export default function Page() {
           <a className="inline-link" href="https://github.com/tanav29">github</a>
           <a className="inline-link" href="https://linkedin.com/in/tanav29">linkedin</a>
           <a className="inline-link" href="https://dub.sh/tanav-resume">view résumé</a>
-          <a className="inline-link" href="mailto:hey@tanav.me">email me</a>
+          <a className="inline-link" href={`mailto:${CONTACT_EMAIL}`}>email me</a>
           <a className="inline-link" href="https://cal.com/tanav29">contact</a>
         </div>
       </section>

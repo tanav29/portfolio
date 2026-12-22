@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { SITE_HOST } from "@/lib/site";
 
 export const runtime = "nodejs";
 
@@ -55,6 +56,7 @@ export default async function Image({ params }: ImageProps) {
   const fontData = fs.readFileSync(
     path.join(process.cwd(), "assets/Geist-Bold.ttf"),
   );
+  const pfpData = fs.readFileSync(path.join(process.cwd(), "public/pfp.png"));
   const post = getPost(slug);
 
   const title = post?.title ?? "Untitled Post";
@@ -87,7 +89,7 @@ export default async function Image({ params }: ImageProps) {
         }}
       >
         <img
-          src="https://tanav.me/pfp.png"
+          src={`data:image/png;base64,${pfpData.toString("base64")}`}
           width={56}
           height={56}
           style={{
@@ -96,7 +98,7 @@ export default async function Image({ params }: ImageProps) {
             border: "solid 1px gray",
           }}
         />
-        <span>tanav.me</span>
+        <span>{SITE_HOST}</span>
       </div>
 
       <div

@@ -5,8 +5,7 @@ import { oss } from "./oss";
 import { projects } from "./projects";
 import { profile, skillGroups } from "./profile";
 import getBlogMetadata from "./posts";
-
-const SITE_URL = "https://tanav.me";
+import { CONTACT_EMAIL, SITE_URL } from "./site";
 const textUrl = (path: string) => `${SITE_URL}/text${path === "/" ? "/home" : path}`;
 
 const home = `# Tanav Poswal
@@ -30,7 +29,7 @@ ${skillGroups.map((group) => `### ${group.name}\n\n${group.description}`).join("
 - [GitHub](https://github.com/tanav29)
 - [LinkedIn](https://linkedin.com/in/tanav29)
 - [Resume](https://dub.sh/tanav-resume)
-- [Email](mailto:hey@tanav.me)
+- [Email](mailto:${CONTACT_EMAIL})
 - [Contact](https://cal.com/tanav29)
 
 ## Open source

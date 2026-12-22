@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import getBlogMetadata from "@/lib/posts";
-
-const baseUrl = "https://tanav.me";
+import { SITE_URL as baseUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = ["", "/projects", "/experience", "/blog", "/myworkflow"];

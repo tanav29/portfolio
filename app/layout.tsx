@@ -7,13 +7,14 @@ import { ThemeProvider } from "./components/theme-provider";
 import { FeedbackButton } from "./components/feedback";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { SITE_URL } from "@/lib/site";
 import { SideStickers } from "./components/side-stickers";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tanav.me"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Tanav Poswal | Backend & Full-stack Engineer",
     template: "%s",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://tanav.me",
+    url: SITE_URL,
     siteName: "Tanav Poswal",
     images: [
       {
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@tanavtwt",
     creator: "@tanavtwt",
-    images: ["https://tanav.me/og.png"],
+    images: [`${SITE_URL}/og.png`],
   },
   robots: {
     index: true,
@@ -61,7 +62,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Tanav Poswal",
-  url: "https://tanav.me",
+  url: SITE_URL,
   description: "Backend-focused software engineer building web applications, asynchronous processing pipelines, and AI tools. Seeking internships; expected graduation April 2027.",
   jobTitle: "Full Stack Engineer",
   sameAs: [

@@ -5,12 +5,14 @@ import { useState } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { IconBrandGmail, IconCircleCheck, IconCircleCheckFilled, IconMail, IconMailFilled } from "@tabler/icons-react";
 
+const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hey@tanav.me";
+
 export default function Email() {
   const [click, setClick] = useState(false);
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText("hey@tanav.me");
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
       setClick(true);
 
       setTimeout(() => setClick(false), 2000);
@@ -52,7 +54,7 @@ export default function Email() {
       />
 
       <TooltipContent side="bottom">
-        <p>hey@tanav.me</p>
+        <p>{CONTACT_EMAIL}</p>
       </TooltipContent>
     </Tooltip>
   );

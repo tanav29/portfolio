@@ -7,6 +7,7 @@ import { experience } from "../lib/experience";
 import { oss } from "../lib/oss";
 import { projects } from "../lib/projects";
 import getBlogMetadata from "../lib/posts";
+import { CONTACT_EMAIL, SITE_URL } from "../lib/site";
 
 describe("Markdown content negotiation", () => {
   test("selects the preferred supported representation", () => {
@@ -18,9 +19,9 @@ describe("Markdown content negotiation", () => {
 
 describe("agent-facing portfolio", () => {
   test("the index points to the complete portfolio and individual sections", () => {
-    expect(llmsText).toContain("https://tanav.me/llms-full.txt");
+    expect(llmsText).toContain(`${SITE_URL}/llms-full.txt`);
     for (const path of ["home", "projects", "experience", "blog"]) {
-      expect(llmsText).toContain(`https://tanav.me/text/${path}`);
+      expect(llmsText).toContain(`${SITE_URL}/text/${path}`);
     }
     expect(llmsText).not.toContain("Developer Resources");
   });
@@ -45,7 +46,7 @@ describe("agent-facing portfolio", () => {
       expect(full).toContain(article.content.trim());
       expect(getAgentMarkdown(`/blog/${post.slug}`).body).toContain(article.content.trim());
     }
-    expect(full).toContain("mailto:hey@tanav.me");
+    expect(full).toContain(`mailto:${CONTACT_EMAIL}`);
   });
 
   test("unknown paths return a useful 404", () => {

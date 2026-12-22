@@ -3,6 +3,7 @@ import matter from "gray-matter";
 import getBlogMetadata from "lib/posts";
 import "katex/dist/katex.min.css";
 import MarkdownRenderer from "./MarkdownRenderer";
+import { SITE_URL } from "@/lib/site";
 
 function getReadingTime(content: string): string {
   const wordsPerMinute = 200;
@@ -50,7 +51,7 @@ export async function generateMetadata(props) {
     openGraph: {
       title: `${title} • Tanav Poswal`,
       description,
-      url: `https://tanav.me/blog/${id}`,
+      url: `${SITE_URL}/blog/${id}`,
       siteName: "Tanav Poswal",
       images: [
         {
