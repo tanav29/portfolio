@@ -14,7 +14,7 @@ import { achievements, profile, skillGroups } from "@/lib/profile";
 import getBlogMetadata from "@/lib/posts";
 import { CONTACT_EMAIL } from "@/lib/site";
 import GitHubActivity from "@/components/ui/github-activity";
-import MergedPullRequests from "./components/merged-pull-requests";
+import PullRequestCounts from "./components/pull-request-counts";
 import { ProjectList } from "./components/project-list";
 import ViewCount from "./components/viewer";
 import styles from "./page.module.css";
@@ -109,7 +109,7 @@ export default function Page() {
         <section id="open-source" aria-labelledby="oss-heading">
           <div className="section-header">
             <h2 id="oss-heading"><GitPullRequest aria-hidden />Open source</h2>
-            <Suspense fallback={null}><MergedPullRequests /></Suspense>
+            <Suspense fallback={null}><PullRequestCounts /></Suspense>
           </div>
           {oss.map(pr => (
             <a key={pr.link} href={pr.link} className={styles.pull}>
