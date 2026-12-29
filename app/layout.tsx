@@ -1,4 +1,4 @@
-﻿import "./global.css";
+import "./global.css";
 import type { Metadata } from "next";
 import { Navbar } from "./components/nav";
 import { Geist } from "next/font/google";
@@ -16,11 +16,11 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Tanav Poswal | Backend & Full-stack Engineer",
+    default: "Tanav Poswal | Software Engineer",
     template: "%s",
   },
   description:
-    "Tanav Poswal is a backend-focused software engineer in India building web applications, asynchronous pipelines, and AI tools. Open to internships; graduating April 2027.",
+    "Tanav Poswal is a software engineer in India building developer tools, AI workspaces, and real-time systems. Explore projects, merged contributions, and experience.",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -63,8 +63,8 @@ const personJsonLd = {
   "@type": "Person",
   name: "Tanav Poswal",
   url: SITE_URL,
-  description: "Backend-focused software engineer building web applications, asynchronous processing pipelines, and AI tools. Seeking internships; expected graduation April 2027.",
-  jobTitle: "Full Stack Engineer",
+  description: "Software engineer building products with small teams, from prototypes to production.",
+  jobTitle: "Software Engineer",
   sameAs: [
     "https://github.com/tanav29",
     "https://www.linkedin.com/in/tanav29",

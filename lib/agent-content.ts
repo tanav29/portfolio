@@ -3,7 +3,7 @@ import matter from "gray-matter";
 import { experience } from "./experience";
 import { oss } from "./oss";
 import { projects } from "./projects";
-import { profile, skillGroups } from "./profile";
+import { achievements, profile, resumeUrl, skillGroups } from "./profile";
 import getBlogMetadata from "./posts";
 import { CONTACT_EMAIL, SITE_URL } from "./site";
 const textUrl = (path: string) => `${SITE_URL}/text${path === "/" ? "/home" : path}`;
@@ -20,6 +20,8 @@ ${profile.approach}
 
 ${profile.education}
 
+${achievements.join(" ")}
+
 ${profile.personal}
 
 ## What I work with
@@ -28,7 +30,7 @@ ${skillGroups.map((group) => `### ${group.name}\n\n${group.description}`).join("
 
 - [GitHub](https://github.com/tanav29)
 - [LinkedIn](https://linkedin.com/in/tanav29)
-- [Resume](https://dub.sh/tanav-resume)
+- [Resume](${resumeUrl})
 - [Email](mailto:${CONTACT_EMAIL})
 - [Contact](https://cal.com/tanav29)
 
@@ -63,7 +65,7 @@ function blogPost(slug: string) {
 }
 
 export function getAgentMarkdown(pathname: string): { body: string; status: number } {
-  if (pathname === "/") return { body: home, status: 200 };
+  if (pathname === "/") return { body: [home, projectContent(), experienceContent()].join("\n"), status: 200 };
   if (pathname === "/projects") return { body: projectContent(), status: 200 };
   if (pathname === "/experience") return { body: experienceContent(), status: 200 };
   if (pathname === "/blog") {

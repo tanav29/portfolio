@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { IconBrandGmail, IconCircleCheck, IconCircleCheckFilled, IconMail, IconMailFilled } from "@tabler/icons-react";
 
-const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hey@tanav.me";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export default function Email() {
   const [click, setClick] = useState(false);

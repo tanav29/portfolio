@@ -1,4 +1,4 @@
-﻿export interface Experience {
+export interface Experience {
   company: string;
   img?: string;
   url?: string;
@@ -10,38 +10,37 @@
 
 export const experience: Experience[] = [
   {
-    company: "LFX Meshery Contributor",
+    company: "Meshery & Layer5",
     img: "/company/meshery.png",
-    url: "https://meshery.com/",
-    role: "Open Source Contributor",
-    period: "Sep 2026",
+    url: "https://github.com/meshery/meshery/pull/22308",
+    role: "Open source contributor",
+    period: "Sep – Dec 2026",
     location: "Remote",
-    description: "Open-source contributions to Layer5 and Meshery.",
+    description: "Added automatic port selection to the Meshery CLI and reduced startup work on Layer5’s homepage.",
   },
   {
     company: "Hacktoberfest",
     img: "/company/hacktoberfest.png",
-    url: "https://hacktoberfest.com/",
-    role: "Open Source Contributor",
-    period: "Oct 2025 - Nov 2025",
+    url: "https://github.com/dodopayments/billingsdk/pull/273",
+    role: "Open source contributor",
+    period: "Oct – Nov 2025",
     location: "Remote",
-    description: "Contributed to Dodo Payments' billing SDK and other projects.",
+    description: "Fixed the pricing slider in Dodo Payments’ open-source billing SDK.",
   },
   {
     company: "Cofounds",
     role: "Full Stack Intern",
-    period: "Sept 2025 - Oct 2025",
+    period: "Sep – Oct 2025",
     location: "Remote",
-    description: "Cut query latency by 40% and built 5+ type-safe API endpoints.",
+    description: "Cut query latency by 40% on a customer-facing feature and built 5+ type-safe APIs for a legacy refactor.",
   },
   {
     company: "BlockSeBlock",
     img: "/company/bsb.png",
     url: "https://blockseblock.com/",
     role: "Blockchain Engineer",
-    period: "July 2025 - Sept 2025",
+    period: "Jul – Sep 2025",
     location: "Remote",
-    description: "Built Rust dApps on Internet Computer.",
+    description: "Built decentralized applications in Rust for the Internet Computer network.",
   },
 ];
-

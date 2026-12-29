@@ -15,4 +15,4 @@ function resolveSiteUrl() {
 
 export const SITE_URL = resolveSiteUrl();
 export const SITE_HOST = new URL(SITE_URL).host;
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hey@tanav.me";
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "tanavposwal939@gmail.com";
