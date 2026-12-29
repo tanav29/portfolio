@@ -12,6 +12,12 @@ import { SITE_URL } from "@/lib/site";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 
+const socialImage = {
+  url: `${SITE_URL}/og.png?v=2`,
+  width: 1200,
+  height: 630,
+  alt: "Tanav Poswal, Software Engineer. I build developer tools, AI workspaces, and real-time systems.",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -26,20 +32,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: "Tanav Poswal",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Tanav Poswal",
-      },
-    ],
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     site: "@tanavtwt",
     creator: "@tanavtwt",
-    images: [`${SITE_URL}/og.png`],
+    images: [socialImage],
   },
   robots: {
     index: true,
