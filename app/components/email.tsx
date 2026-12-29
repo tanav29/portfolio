@@ -1,9 +1,8 @@
 "use client";
 
-import { CircleCheck, MailIcon } from "lucide-react";
 import { useState } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { IconBrandGmail, IconCircleCheck, IconCircleCheckFilled, IconMail, IconMailFilled } from "@tabler/icons-react";
+import { IconCircleCheckFilled, IconMailFilled } from "@tabler/icons-react";
 
 import { CONTACT_EMAIL } from "@/lib/site";
 

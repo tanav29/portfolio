@@ -1,137 +1,160 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, type CSSProperties } from "react";
+import {
+  ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CalendarDays, Code2,
+  GitMerge, GitPullRequest, GraduationCap, Mail, MapPin, Trophy,
+} from "lucide-react";
+import { SiGithub, SiX } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa6";
 import { experience } from "@/lib/experience";
 import { oss } from "@/lib/oss";
-import { projects } from "@/lib/projects";
-import { profile, skillGroups } from "@/lib/profile";
+import { projects, type Project } from "@/lib/projects";
+import { achievements, profile, skillGroups } from "@/lib/profile";
+import getBlogMetadata from "@/lib/posts";
+import { CONTACT_EMAIL } from "@/lib/site";
 import GitHubActivity from "@/components/ui/github-activity";
 import MergedPullRequests from "./components/merged-pull-requests";
-import ViewerNumber from "./components/viewer";
+import { ProjectList } from "./components/project-list";
 import styles from "./page.module.css";
-import { CONTACT_EMAIL } from "@/lib/site";
 
-// GitHub stats are fetched by server components; render this page per request
-// so a static build cannot freeze the merged PR count at build time.
 export const dynamic = "force-dynamic";
 
-export default function Page() {
+const contacts = [
+  { label: "GitHub", href: "https://github.com/tanav29", icon: SiGithub },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/tanav29", icon: FaLinkedin },
+  { label: "X", href: "https://x.com/tanavtwt", icon: SiX },
+  { label: "Email", href: `mailto:${CONTACT_EMAIL}`, icon: Mail },
+  { label: "Book a call", href: "https://cal.com/tanav29", icon: CalendarDays },
+];
+
+function ProjectEntry({ project }: { project: Project }) {
+  const { name, icon: Icon, brief, tech, color, git, web, info } = project;
+  const destination = web || info;
   return (
-    <div>
-      <section className="pb-6">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <div className={styles.macintosh}>
-              <div className={styles.case}>
-                <div className={styles.screen}>
-                  <Image
-                    src="/pfp.png"
-                    alt="Tanav Poswal on a Macintosh screen"
-                    fill
-                    sizes="36px"
-                    priority
-                    className={styles.portrait}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="min-w-0">
-              <h1 className="page-title">Tanav Poswal</h1>
-              <p className="text-xs text-muted-foreground">software engineer based in india</p>
-            </div>
+    <article className={styles.project} style={{ "--project-color": color } as CSSProperties}>
+      <header>
+        <div className={styles.mark}><Icon size={20} strokeWidth={1.9} aria-hidden /></div>
+        <h3><a href={destination || git}>{name}</a></h3>
+        <div className={styles.actions}>
+          <a href={git} aria-label={`${name} source on GitHub`} title="Source code"><SiGithub size={16} /></a>
+          {destination && (
+            <a href={destination} aria-label={`${name} ${web ? "website" : "demo"}`} title={web ? "Visit project" : "Watch demo"}>
+              <ArrowUpRight size={19} aria-hidden />
+            </a>
+          )}
+        </div>
+      </header>
+      <p>{brief}</p>
+      <ul className={styles.tech} aria-label={`${name} technologies`}>
+        {tech.slice(0, 4).map((item) => <li key={item}>{item}</li>)}
+      </ul>
+    </article>
+  );
+}
+
+export default function Page() {
+  const posts = getBlogMetadata("blogs").slice(0, 3);
+  return (
+    <div className={styles.home}>
+      <header className={styles.hero}>
+        <Image src="/workspace.png" alt="" width={1942} height={809} sizes="(min-width: 768px) 480px, 200px" priority className={styles.scene} />
+        <div className={styles.identity}>
+          <Image src="/pfp.png" width={72} height={72} priority alt="Tanav Poswal" />
+          <div>
+            <h1>Tanav Poswal</h1>
+            <div className={styles.role}>Software Engineer <span><MapPin size={14} aria-hidden />India</span></div>
           </div>
-          <Suspense fallback={null}><ViewerNumber /></Suspense>
         </div>
-        <p className="mt-4 text-sm leading-6 text-muted-foreground">{profile.introduction}</p>
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">{profile.availability}</p>
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-          <a className="inline-link" href="https://github.com/tanav29">github</a>
-          <a className="inline-link" href="https://linkedin.com/in/tanav29">linkedin</a>
-          <a className="inline-link" href="https://dub.sh/tanav-resume">view résumé</a>
-          <a className="inline-link" href={`mailto:${CONTACT_EMAIL}`}>email me</a>
-          <a className="inline-link" href="https://cal.com/tanav29">contact</a>
+        <p className={styles.intro}>{profile.introduction} {profile.approach}</p>
+        <div className={styles.contacts}>
+          {contacts.map(({ label, href, icon: Icon }) => (
+            <a key={href} href={href} aria-label={label}>
+              <Icon size={16} aria-hidden /><span className={label === "X" ? "sr-only" : undefined}>{label}</span>
+            </a>
+          ))}
         </div>
-      </section>
+      </header>
 
-      <section className="portfolio-section" aria-labelledby="projects-heading">
-        <div className="section-header"><h2 id="projects-heading" className="section-heading">selected projects</h2><Link href="/projects" className="section-link">projects</Link></div>
-        <div className="content-list mt-4">
-          {projects.filter((project) => project.featured).map((project) => (
-            <article key={project.name}>
-              <div className="section-header gap-x-3">
-                <h3 className="section-heading"><Link href={`/projects#${project.name.toLowerCase().replace(/\s+/g, "-")}`} className="hover:underline underline-offset-4">{project.name}</Link></h3>
-                <div className="flex shrink-0 gap-3">
-                  {project.git && <a className="section-link" href={project.git}>code<span className="sr-only"> for {project.name}</span> </a>}
-                  {project.web && <a className="section-link" href={project.web}>live<span className="sr-only"> site for {project.name}</span> </a>}
+      <ProjectList
+        count={projects.length}
+        featured={projects.filter(p => p.featured).map(p => <ProjectEntry key={p.git} project={p} />)}
+        more={projects.filter(p => !p.featured).map(p => <ProjectEntry key={p.git} project={p} />)}
+      />
+
+      <div className={styles.columns}>
+        <section id="experience" aria-labelledby="experience-heading">
+          <div className="section-header">
+            <h2 id="experience-heading"><BriefcaseBusiness aria-hidden />Experience</h2>
+            <Link href="/experience" className="section-link">Details <ArrowRight size={14} /></Link>
+          </div>
+          {experience.map(job => (
+            <article className={styles.job} key={job.company}>
+              {job.img ? <Image src={job.img} alt="" width={30} height={30} /> : <span aria-hidden>C</span>}
+              <div>
+                <div className="section-header">
+                  <h3>{job.url ? <a href={job.url}>{job.company}</a> : job.company}</h3>
+                  <small>{job.period}</small>
                 </div>
+                <small>{job.role}</small>
+                <p>{job.description}</p>
               </div>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.brief}</p>
             </article>
           ))}
-        </div>
-      </section>
+        </section>
+        <section id="open-source" aria-labelledby="oss-heading">
+          <div className="section-header">
+            <h2 id="oss-heading"><GitPullRequest aria-hidden />Open source</h2>
+            <Suspense fallback={null}><MergedPullRequests /></Suspense>
+          </div>
+          {oss.map(pr => (
+            <a key={pr.link} href={pr.link} className={styles.pull}>
+              <GitMerge size={17} aria-hidden />
+              <div><small>{pr.repo} #{pr.link.split("/").pop()}</small><p>{pr.name}</p></div>
+              <ArrowUpRight size={16} aria-hidden />
+            </a>
+          ))}
+          <GitHubActivity username="tanav29" cellSize={7} accent="#839dff" className="mt-3" />
+        </section>
+      </div>
 
-      <section className="portfolio-section" aria-labelledby="about-heading">
-        <h2 id="about-heading" className="section-heading">about me</h2>
-        <div className="mt-3 space-y-3 text-sm leading-6 text-muted-foreground">
-          <p>{profile.approach}</p>
+      <div className={styles.columns}>
+        <section aria-labelledby="skills-heading">
+          <div className="section-header">
+            <h2 id="skills-heading"><Code2 aria-hidden />Tools & technologies</h2>
+            <Link className="section-link" href="/myworkflow">Workflow <ArrowRight size={14} /></Link>
+          </div>
+          <dl className={styles.skills}>
+            {skillGroups.map(group => (
+              <div key={group.name}><dt>{group.name}</dt><dd>{group.description}</dd></div>
+            ))}
+          </dl>
+        </section>
+        <section aria-labelledby="education-heading">
+          <div className="section-header">
+            <h2 id="education-heading"><GraduationCap aria-hidden />Education & awards</h2>
+          </div>
           <p>{profile.education}</p>
-          <p>{profile.personal}</p>
-        </div>
-      </section>
+          {achievements.map(item => <p key={item} className={styles.award}><Trophy size={14} aria-hidden />{item}</p>)}
+        </section>
+      </div>
 
-      <section className="portfolio-section" aria-labelledby="oss-heading">
+      <section aria-labelledby="writing-heading" className={styles.writing}>
         <div className="section-header">
-          <h2 id="oss-heading" className="section-heading">open source</h2>
-          <Suspense fallback={<span className="text-xs text-muted-foreground">loading merged pull requests…</span>}><MergedPullRequests /></Suspense>
+          <h2 id="writing-heading"><BookOpen aria-hidden />Writing</h2>
+          <Link className="section-link" href="/blog">All articles <ArrowRight size={14} /></Link>
         </div>
-        <ul className="content-list mt-4">
-          {oss.map((pr) => (
-            <li key={pr.link}>
-              <a href={pr.link} className="group block text-sm">
-                <span className="block text-foreground group-hover:underline underline-offset-4">{pr.name}</span>
-                <span className="mt-1 block text-xs text-muted-foreground">{pr.repo}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        {posts.map(post => (
+          <Link href={`/blog/${post.slug}`} key={post.slug}>
+            {post.title}
+            <small>{post.date.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}</small>
+          </Link>
+        ))}
       </section>
 
-      <section className="portfolio-section" aria-labelledby="experience-heading">
-        <div className="section-header"><h2 id="experience-heading" className="section-heading">experience</h2><Link href="/experience" className="section-link">details</Link></div>
-        <div className="content-list mt-4">
-          {experience.map((job) => (
-            <article key={job.company}>
-              <div className="section-header gap-x-3">
-                <h3 className="section-heading">{job.url ? <a href={job.url} className="hover:underline underline-offset-4">{job.company}</a> : job.company}</h3>
-                <span className="text-xs text-muted-foreground">{job.period}</span>
-              </div>
-              <p className="mt-1 text-xs text-muted-foreground">{job.role}</p>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{job.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="portfolio-section" aria-labelledby="skills-heading">
-        <h2 id="skills-heading" className="section-heading">what I work with</h2>
-        <dl className="content-list mt-4">
-          {skillGroups.map((group) => (
-            <div key={group.name}>
-              <dt className="text-sm font-medium">{group.name}</dt>
-              <dd className="mt-1 text-sm leading-6 text-muted-foreground">{group.description}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-      <section className="portfolio-section" aria-labelledby="writing-heading">
-        <div className="section-header"><h2 id="writing-heading" className="section-heading">writing</h2><Link href="/blog" className="section-link">all articles</Link></div>
-        <ul className="content-list mt-3 text-sm">
-          <li><Link className="inline-link" href="/blog/asynchronous">Building a real-time notification engine</Link></li>
-          <li><Link className="inline-link" href="/blog/modern-transformer">From the original transformer to modern LLMs</Link></li>
-        </ul>
-      </section>
-      <section className="portfolio-section" aria-label="GitHub activity">
-        <GitHubActivity username="tanav29" />
+      <section className={styles.contact} aria-label="Contact">
+        <div><h2>Let’s work together</h2><p>{profile.availability}</p></div>
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL} <ArrowUpRight size={16} /></a>
       </section>
     </div>
   );

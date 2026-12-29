@@ -20,5 +20,5 @@ export default async function MergedPullRequests() {
     // A link to the search remains available if GitHub is unreachable.
   }
 
-  return <a href={searchUrl} className="section-link">{count === null ? "view merged pull requests" : <><span className="font-medium text-foreground tabular-nums">{count}</span> prs</>}</a>;
+  return <a href={searchUrl} className="section-link">{count === null ? "Merged PRs ↗" : <><span className="font-medium text-foreground tabular-nums">{count}</span> merged PRs ↗</>}</a>;
 }

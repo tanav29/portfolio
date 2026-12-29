@@ -125,7 +125,7 @@ html {
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
-    --font-heading: var(--font-sans);
+    --font-heading: var(--font-geist-sans), system-ui, sans-serif;
 }
 
 .hr {
@@ -157,12 +157,9 @@ html {
     }
 }
 
-/* Shared portfolio rhythm: 16px between entries, 24px between sections.
-   Use theme borders and radii so new pages inherit the same treatment. */
+/* Use a wider overview and a separate reading width for detail pages. */
 @layer components {
   .site-shell {
-    position: relative;
-    z-index: 1;
     @apply mx-auto flex min-h-dvh w-full max-w-[976px] flex-col bg-background px-4 pb-4 sm:px-7;
   }
 

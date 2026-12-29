@@ -568,13 +568,13 @@ const GitHubActivity = ({
     [contributions],
   );
 
+  if (fetched && !fetched.contributions && !contributionsProp.length) return null;
+
   const parsedYear = Number(contributions.at(-1)?.date.slice(0, 4));
-  const displayYear = year ?? (Number.isFinite(parsedYear) ? parsedYear : null);
+  const displayYear = year ?? (Number.isFinite(parsedYear) && !username ? parsedYear : null);
   const heading = !contributionsProp.length && username && !fetched
-    ? "Loading contributions?"
-    : fetched && !fetched.contributions
-      ? "Contributions temporarily unavailable"
-      : `${total} contributions${displayYear ? ` in ${displayYear}` : ""}`;
+    ? "Loading contributions…"
+    : `${total} contributions${displayYear ? ` in ${displayYear}` : username ? " in the last year" : ""}`;
 
   const gap = gapFor(cellSize);
   const columns = Math.min(
@@ -602,7 +602,9 @@ const GitHubActivity = ({
         {heading}
       </p>
 
-      <ContributionGrid
+      {username && !contributionsProp.length && !fetched ? (
+        <div aria-hidden style={{ height: 7 * cellSize + 6 * gap }} />
+      ) : <ContributionGrid
         contributions={contributions}
         scale={scale}
         cellSize={cellSize}
@@ -610,7 +612,7 @@ const GitHubActivity = ({
         showMonths={showMonths}
         label={heading}
         reduceMotion={reduceMotion}
-      />
+      />}
 
       {/*{repos.length > 0 && (
         <motion.div
