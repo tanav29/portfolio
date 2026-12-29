@@ -190,14 +190,19 @@
 }
 
 @media (max-width: 520px) {
-  .scene { width: calc(100% - 247px); }
+  .scene { width: calc(100% - 312px); }
   .contacts { justify-content: space-between; gap: 0 8px; }
   .contacts a { font-size: 12px; gap: 5px; }
   .hero .intro { font-size: 14px; }
 }
 
-@media (max-width: 375px) {
+@media (max-width: 419px) {
   .scene { display: none; }
+}
+
+@media (max-width: 375px) {
+  .identity h1 { font-size: 24px; }
+  .identity { gap: 8px; }
   .contacts a:nth-child(-n+2) span { display: none; }
   .contacts a { justify-content: center; min-width: 30px; }
 }

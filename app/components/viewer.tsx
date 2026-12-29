@@ -1,37 +1,37 @@
 "use client";
 
-import { ChartNoAxesColumn } from "lucide-react";
+import { Eye } from "lucide-react";
 import { useEffect, useState } from "react";
 
-export default function ViewsLast24() {
+export default function ViewCount() {
   const [count, setCount] = useState<number | null>(null);
 
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
 
     async function load() {
       try {
-        const response = await fetch("/api/view-count");
+        const response = await fetch("/api/view-count", { signal: controller.signal });
         if (!response.ok) return;
         const data = await response.json();
-        if (!cancelled && typeof data?.count === "number") setCount(data.count);
+        if (Number.isSafeInteger(data?.count) && data.count >= 0) setCount(data.count);
       } catch {
-        // Hide the view count if the endpoint is unavailable.
+        // Leave the profile intact if the counter is unavailable.
       }
     }
 
     void load();
-    return () => {
-      cancelled = true;
-    };
+    return () => controller.abort();
   }, []);
 
   if (count === null) return null;
 
+  const label = count === 1 ? "view" : "views";
   return (
-    <div className="flex gap-1 items-center justify-center text-(--text-muted)">
-      <ChartNoAxesColumn className="w-3 h-3" aria-hidden="true" />
-      <span className="text-xs">{(count / 1000).toFixed(1)}k</span>
-    </div>
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs tabular-nums text-muted-foreground" title="Unique portfolio views">
+      <Eye size={15} aria-hidden />
+      {count.toLocaleString("en-US")}
+      <span className="max-sm:sr-only">{label}</span>
+    </span>
   );
 }

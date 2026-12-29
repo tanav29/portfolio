@@ -16,6 +16,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 import GitHubActivity from "@/components/ui/github-activity";
 import MergedPullRequests from "./components/merged-pull-requests";
 import { ProjectList } from "./components/project-list";
+import ViewCount from "./components/viewer";
 import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
@@ -62,7 +63,10 @@ export default function Page() {
         <div className={styles.identity}>
           <Image src="/pfp.png" width={72} height={72} priority alt="Tanav Poswal" />
           <div>
-            <h1>Tanav Poswal</h1>
+            <div className="flex flex-wrap items-center gap-x-3">
+              <h1>Tanav Poswal</h1>
+              <ViewCount />
+            </div>
             <div className={styles.role}>Software Engineer <span><MapPin size={14} aria-hidden />India</span></div>
           </div>
         </div>

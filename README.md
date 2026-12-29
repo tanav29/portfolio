@@ -27,6 +27,8 @@ UPSTASH_REDIS_REST_TOKEN=
 
 If Redis is unavailable or unconfigured, GitHub data is fetched directly instead.
 
+The homepage counts each visitor cookie once using the existing Redis `views` list. Without Redis credentials, `bun dev` keeps a temporary count in memory. Production hides the counter if Redis is unavailable.
+
 For the Spotify now-playing card, also add:
 
 ```bash
