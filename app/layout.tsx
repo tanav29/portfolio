@@ -1,5 +1,6 @@
 import "./global.css";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Navbar } from "./components/nav";
 import { Geist } from "next/font/google";
 import { PostHogProvider } from "./components/PostHogProvider";
@@ -8,9 +9,8 @@ import { FeedbackButton } from "./components/feedback";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { SITE_URL } from "@/lib/site";
-import { SideStickers } from "./components/side-stickers";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 
 
 export const metadata: Metadata = {
@@ -81,7 +81,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("font-sans", geist.variable)}
+      className={cn("dark font-sans", geist.variable)}
     >
       <head>
         <script
@@ -89,42 +89,27 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      {/*<ViewTransition>*/}
       <body className="antialiased overflow-y-scroll">
         <TooltipProvider>
-          <ThemeProvider
-            attribute="class"
-            forcedTheme="light"
-            disableTransitionOnChange={false}
-          >
+          <ThemeProvider attribute="class" forcedTheme="dark">
             <PostHogProvider>
-              <SideStickers />
               <div className="site-shell">
                 <Navbar />
                 <main id="main-content" className="site-main">
                   {children}
                 </main>
                 <footer className="site-footer">
-                  <div>{new Date().getFullYear()} Tanav</div>
-                  <div>
+                  <span>© {new Date().getFullYear()} Tanav Poswal</span>
+                  <div className="flex items-center gap-4">
+                    <Link href="/myworkflow" className="section-link">My workflow</Link>
                     <FeedbackButton />
                   </div>
                 </footer>
-{/*
-                <div
-                  aria-hidden="true"
-                  className="absolute h-full w-5 bottom-0 top-0 -right-px border-x border-x-(--border) bg-[image:repeating-linear-gradient(315deg,_var(--border)_0,_var(--border)_1px,_transparent_0,_transparent_50%)] bg-[size:10px_10px] bg-fixed hidden sm:block"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute h-full w-5 top-0 bottom-0 -left-px border-x border-x-(--border) bg-[image:repeating-linear-gradient(315deg,_var(--border)_0,_var(--border)_1px,_transparent_0,_transparent_50%)] bg-[size:10px_10px] bg-fixed hidden sm:block"
-                />*/}
               </div>
             </PostHogProvider>
           </ThemeProvider>
         </TooltipProvider>
       </body>
-      {/*</ViewTransition>*/}
     </html>
   );
 }
