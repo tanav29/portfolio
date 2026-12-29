@@ -32,7 +32,7 @@ function getPostContent(slug) {
 }
 
 export const generateStaticParams = async () => {
-  const blogs = getBlogMetadata("blogs");
+  const blogs = getBlogMetadata();
   return blogs.map((post) => ({ slug: post.slug }));
 };
 

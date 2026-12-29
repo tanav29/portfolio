@@ -39,7 +39,7 @@ describe("agent-facing portfolio", () => {
     for (const pr of oss) {
       for (const value of Object.values(pr)) expect(full).toContain(value);
     }
-    for (const post of getBlogMetadata("blogs")) {
+    for (const post of getBlogMetadata()) {
       const article = matter(fs.readFileSync(`blogs/${post.slug}.md`, "utf8"));
       expect(full).toContain(post.title);
       expect(full).toContain(post.date.toISOString().slice(0, 10));

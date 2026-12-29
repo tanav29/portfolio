@@ -55,7 +55,7 @@ function ProjectEntry({ project }: { project: Project }) {
 }
 
 export default function Page() {
-  const posts = getBlogMetadata("blogs").slice(0, 3);
+  const posts = getBlogMetadata().slice(0, 3);
   return (
     <div className={styles.home}>
       <header className={styles.hero}>

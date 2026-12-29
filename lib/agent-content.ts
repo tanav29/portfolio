@@ -69,7 +69,7 @@ export function getAgentMarkdown(pathname: string): { body: string; status: numb
   if (pathname === "/projects") return { body: projectContent(), status: 200 };
   if (pathname === "/experience") return { body: experienceContent(), status: 200 };
   if (pathname === "/blog") {
-    const posts = getBlogMetadata("blogs").map((post) =>
+    const posts = getBlogMetadata().map((post) =>
       `- [${post.title}](${textUrl(`/blog/${post.slug}`)}) — ${post.date.toISOString().slice(0, 10)}`
     ).join("\n");
     return { body: `# Writing by Tanav Poswal\n\n${posts}\n`, status: 200 };
@@ -81,7 +81,7 @@ export function getAgentMarkdown(pathname: string): { body: string; status: numb
 }
 
 export function getFullPortfolio() {
-  const posts = getBlogMetadata("blogs").map((post) => blogPost(post.slug)).join("\n\n---\n\n");
+  const posts = getBlogMetadata().map((post) => blogPost(post.slug)).join("\n\n---\n\n");
   return [home, projectContent(), experienceContent(), `# Writing\n\n${posts}`].join("\n\n---\n\n");
 }
 

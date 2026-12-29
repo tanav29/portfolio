@@ -1,14 +1,15 @@
 import fs from "fs";
+import path from "node:path";
 import matter from "gray-matter";
 
-export default function getBlogMetadata(basePath) {
-  const folder = basePath + "/";
-  const files = fs.readdirSync(folder);
-  const markdownPosts = files.filter((file) => file.endsWith(".md"));
+// Keep the directory statically traceable so Next bundles the posts for SSR.
+const blogDirectory = path.join(process.cwd(), "blogs");
 
-  // get the file data
+export default function getBlogMetadata() {
+  const markdownPosts = fs.readdirSync(blogDirectory).filter((file) => file.endsWith(".md"));
+
   const posts = markdownPosts.map((filename) => {
-    const fileContents = fs.readFileSync(`${basePath}/${filename}`, "utf8");
+    const fileContents = fs.readFileSync(path.join(blogDirectory, filename), "utf8");
     const matterResult = matter(fileContents);
     return {
       title: matterResult.data.title,

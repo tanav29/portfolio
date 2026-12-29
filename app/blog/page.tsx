@@ -17,7 +17,7 @@ const formatDate = (date: Date) => {
 };
 
 export default async function Page() {
-  const posts = getBlogMetadata("blogs");
+  const posts = getBlogMetadata();
 
   return (
     <section className="page-stack">
