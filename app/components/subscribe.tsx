@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Check } from "lucide-react";
+import { play } from "cuelume";
 import Confetti from "react-confetti";
 import { Button } from "@/components/ui/button";
 
@@ -43,17 +44,20 @@ export function Subscribe() {
 
       // Already on the list -> surface as an error, no celebration.
       if (json.already) {
+        play("warning", { emphasis: "subtle" });
         setStatus("error");
         setError("You're already subscribed.");
         return;
       }
 
       // New subscriber -> celebrate 🎉
+      play("success");
       setSubscribed(true);
       setCelebrate(true);
       setEmail("");
       setStatus("idle");
     } catch (err) {
+      play("error", { emphasis: "subtle" });
       console.error("subscribe error", err);
       setStatus("error");
       setError(
@@ -120,6 +124,7 @@ export function Subscribe() {
         >
           <input
             type="email"
+            data-cuelume-type
             name="email"
             required
             autoComplete="email"

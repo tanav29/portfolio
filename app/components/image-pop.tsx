@@ -13,6 +13,7 @@ export default function ImagePop() {
         render={
           <button
             type="button"
+            data-cuelume-open
             aria-label="Open profile photo"
             className="ring-4 overflow-hidden ring-(--text-muted)/30 rounded-xl relative cursor-pointer select-none active:translate-y-0.5 w-24"
           >

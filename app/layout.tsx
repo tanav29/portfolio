@@ -6,6 +6,7 @@ import { Geist } from "next/font/google";
 import { PostHogProvider } from "./components/PostHogProvider";
 import { ThemeProvider } from "./components/theme-provider";
 import { FeedbackButton } from "./components/feedback";
+import { SoundToggle } from "./components/sound-toggle";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { SITE_URL } from "@/lib/site";
@@ -98,9 +99,10 @@ export default function RootLayout({
                   {children}
                 </main>
                 <footer className="site-footer">
-                  <span>© {new Date().getFullYear()} Tanav Poswal</span>
+                  <span>© 2027 Tanav Poswal</span>
                   <div className="flex items-center gap-4">
-                    <Link href="/myworkflow" className="section-link">My workflow</Link>
+                    <SoundToggle />
+                    <Link href="/myworkflow" className="section-link" data-cuelume-navigate>My workflow</Link>
                     <FeedbackButton />
                   </div>
                 </footer>

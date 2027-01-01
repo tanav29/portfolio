@@ -26,6 +26,7 @@ const ImgBlock = ({ src, alt }: any) => {
           <img
             src={src}
             alt={alt}
+            data-cuelume-open
             className="rounded-md object-cover w-full max-w-2xl cursor-zoom-in"
             onClick={openModal}
           />
@@ -35,6 +36,7 @@ const ImgBlock = ({ src, alt }: any) => {
         </p>
       </div>
       <div
+        data-cuelume-close
         className={`fixed inset-0 bg-black/40 flex items-center justify-center z-50 transition-all duration-300 ease-out ${
           isModalOpen
             ? "opacity-100 scale-100 pointer-events-auto"

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { IconCircleCheckFilled, IconMailFilled } from "@tabler/icons-react";
+import { play } from "cuelume";
 
 import { CONTACT_EMAIL } from "@/lib/site";
 
@@ -12,10 +13,12 @@ export default function Email() {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
+      play("success", { emphasis: "subtle" });
       setClick(true);
 
       setTimeout(() => setClick(false), 2000);
     } catch (err) {
+      play("error", { emphasis: "subtle" });
       console.error("Failed to copy text: ", err);
     }
   };

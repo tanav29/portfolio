@@ -18,6 +18,8 @@ export function ProjectList({ featured, more, count }: {
           className="section-link flex cursor-pointer items-center gap-1.5"
           aria-expanded={expanded}
           aria-controls="more-projects"
+          data-cuelume-tap={expanded ? "close" : "open"}
+          data-cuelume-emphasis="subtle"
           onClick={() => setExpanded(!expanded)}
         >
           {expanded ? "Show featured" : `All ${count} projects`}

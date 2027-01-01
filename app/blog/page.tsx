@@ -29,6 +29,7 @@ export default async function Page() {
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
+            data-cuelume-navigate
             className="compact-row group flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4"
           >
             <span className="shrink-0 text-xs text-muted-foreground tabular-nums sm:w-24">

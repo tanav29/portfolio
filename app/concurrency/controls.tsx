@@ -1,5 +1,6 @@
 ﻿import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, StepBack, StepForward } from "lucide-react";
+import { play as playCue } from "cuelume";
 import s from "./guide.module.css";
 
 export const colors = ["#79e1be", "#b9a1ff", "#ffc477", "#7dbfff"];
@@ -79,6 +80,7 @@ export function Canvas({
       className={seek ? s.seek : undefined}
       onPointerDown={(e) => {
         if (!seek) return;
+        playCue("select", { emphasis: "subtle" });
         e.currentTarget.setPointerCapture(e.pointerId);
         seek(e.nativeEvent.offsetX, e.currentTarget.clientWidth);
       }}
@@ -104,7 +106,7 @@ export function Choices<T extends string>({
   return (
     <div className={s.choices} role="group" aria-label={name}>
       {options.map((o) => (
-        <button key={o} aria-pressed={o === value} onClick={() => select(o)}>
+        <button key={o} aria-pressed={o === value} data-cuelume-select onClick={() => select(o)}>
           {o}
         </button>
       ))}
@@ -138,6 +140,8 @@ export function Slider({
       </span>
       <input
         type="range"
+        data-cuelume-select
+        data-cuelume-emphasis="subtle"
         min={min}
         max={max}
         value={value}
@@ -176,6 +180,7 @@ export function Player({
     <div className={s.player}>
       <button
         className={s.play}
+        data-cuelume-toggle
         onClick={() => {
           if (value === max) set(0);
           play(!playing);
@@ -184,15 +189,17 @@ export function Player({
         {playing ? <Pause /> : value === max ? <RotateCcw /> : <Play />}
         {playing ? "Pause" : value === max ? "Replay" : "Play"}
       </button>
-      <button aria-label="Previous step" disabled={!value} onClick={() => jump(value - 1)}>
+      <button aria-label="Previous step" data-cuelume-navigate disabled={!value} onClick={() => jump(value - 1)}>
         <StepBack />
       </button>
-      <button aria-label="Next step" disabled={value === max} onClick={() => jump(value + 1)}>
+      <button aria-label="Next step" data-cuelume-navigate disabled={value === max} onClick={() => jump(value + 1)}>
         <StepForward />
       </button>
       <input
         aria-label={unit}
         type="range"
+        data-cuelume-select
+        data-cuelume-emphasis="subtle"
         min={0}
         max={max}
         value={value}

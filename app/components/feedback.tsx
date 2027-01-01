@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Star } from "lucide-react";
+import { play } from "cuelume";
 import {
   Dialog,
   DialogTrigger,
@@ -46,6 +47,8 @@ export function FeedbackButton() {
 
       if (!res.ok) throw new Error(json?.error || "failed");
 
+      play("success", { emphasis: "subtle" });
+
       setStatusMessage("Thanks — your feedback was saved");
 
       // reset UX after success
@@ -57,6 +60,7 @@ export function FeedbackButton() {
 
       setText("");
     } catch (err) {
+      play("error", { emphasis: "subtle" });
       console.error("feedback submit error", err);
 
       setStatusMessage("Could not send feedback. Please try again later.");
@@ -70,7 +74,7 @@ export function FeedbackButton() {
 
   return (
     <Dialog open={open} onOpenChange={(v) => setOpen(v)}>
-      <DialogTrigger render={<Button variant="link" className="px-0 text-xs text-muted-foreground hover:text-foreground">Feedback</Button>} />
+      <DialogTrigger render={<Button data-cuelume-open variant="link" className="px-0 text-xs text-muted-foreground hover:text-foreground">Feedback</Button>} />
 
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
@@ -97,6 +101,7 @@ export function FeedbackButton() {
                     type="button"
                     aria-label={`Rate ${i} out of 5 stars`}
                     aria-pressed={rating === i}
+                    data-cuelume-select
                     onClick={() => setRating(i)}
                     onMouseEnter={() => setHover(i)}
                     onMouseLeave={() => setHover(0)}
@@ -121,6 +126,7 @@ export function FeedbackButton() {
             </label>
             <textarea
               id="feedback-text"
+              data-cuelume-type
               value={text}
               onChange={(e) => {
                 if (e.target.value.length <= maxLen) setText(e.target.value);
@@ -152,6 +158,7 @@ export function FeedbackButton() {
               <Button
                 type="button"
                 variant="outline"
+                data-cuelume-close
                 onClick={() => setOpen(false)}
                 disabled={loading}
               >
@@ -159,6 +166,7 @@ export function FeedbackButton() {
               </Button>
               <Button
                 type="button"
+                data-cuelume-tap
                 onClick={handleSubmit}
                 disabled={rating === 0 || loading}
               >

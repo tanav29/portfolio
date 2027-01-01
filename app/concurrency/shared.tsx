@@ -35,6 +35,7 @@ export function Counter() {
             <button
               key={i}
               aria-pressed={index === i}
+              data-cuelume-select
               onClick={() => {
                 setStep(0);
                 setIndex(i);

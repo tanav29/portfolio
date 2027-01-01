@@ -17,6 +17,7 @@
         "class-variance-authority": "^0.7.1",
         "cn": "^0.3.0",
         "cnfast": "^0.0.8",
+        "cuelume": "^0.2.10",
         "developer-icons": "^6.0.4",
         "gray-matter": "^4.0.3",
         "highlight.js": "^11.11.1",
@@ -576,6 +577,8 @@
     "cssesc": ["cssesc@3.0.0", "", { "bin": "bin/cssesc" }, ""],
 
     "csstype": ["csstype@3.2.3", "", {}, ""],
+
+    "cuelume": ["cuelume@0.2.10", "", {}, "sha512-wl/sDgUXAz/1r2JBt1TzU3HofPvtcwsh7rOy+Q2C5niWFBq/dBrEeBt9PYziot/NtuHSEd1XVHPIWDracdx5WQ=="],
 
     "data-uri-to-buffer": ["data-uri-to-buffer@4.0.1", "", {}, ""],
 

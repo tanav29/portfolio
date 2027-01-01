@@ -35,6 +35,7 @@ export function ThemeToggle() {
         render={
           <button
             type="button"
+            data-cuelume-toggle
             onClick={toggleTheme}
             className="group relative inline-flex h-7 w-7 items-center justify-center text-(--text) cursor-pointer outline-none duration-300"
           >

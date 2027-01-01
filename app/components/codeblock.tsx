@@ -2,6 +2,7 @@
 import hljs from "highlight.js";
 import "highlight.js/styles/atom-one-dark.css";
 import { useEffect, useRef, useState } from "react";
+import { play } from "cuelume";
 
 const CodeBlock = ({ children, className }: any) => {
   const codeRef = useRef<HTMLElement>(null);
@@ -13,11 +14,16 @@ const CodeBlock = ({ children, className }: any) => {
     }
   }, []);
 
-  const copyToClipboard = () => {
+  const copyToClipboard = async () => {
     const code = codeRef.current?.textContent || "";
-    navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(code);
+      play("success", { emphasis: "subtle" });
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      play("error", { emphasis: "subtle" });
+    }
   };
 
   return (
